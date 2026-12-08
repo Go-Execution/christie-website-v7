@@ -98,6 +98,41 @@ body.inner-page { background: var(--paper); }
 .photo-hero__visual { position: relative; z-index: 2; margin: 0; padding: 12px; background: #fffaf0; box-shadow: 0 26px 70px rgba(0,0,0,.2); transform: rotate(2deg); }
 .photo-hero__visual img { width: 100%; height: auto; }
 
+.about-biography__intro { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(300px,.75fr); gap: clamp(40px,6vw,90px); align-items: start; }
+.about-biography__intro .prose { max-width: 760px; }
+.about-biography__photo { margin: 15px 0 0; padding: 13px; background: #fff; box-shadow: var(--shadow); transform: rotate(1deg); }
+.about-biography__photo img { width: 100%; height: auto; }
+.about-biography__photo figcaption,.shows-poster figcaption,.shows-cast figcaption { padding: 12px 4px 3px; color: #65736d; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.about-biography__chapter { max-width: 900px; }
+.about-biography__chapter p { margin-bottom: 30px; }
+
+.music-artwork-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; margin-top: 46px; }
+.music-artwork-card { overflow: hidden; background: #fff; box-shadow: 0 14px 45px rgba(28,57,52,.1); }
+.music-artwork-card > img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.music-artwork-card > div { min-height: 100px; padding: 20px 22px 14px; }
+.music-artwork-card h3 { margin: 0 0 6px; color: var(--ink-deep); font: 28px/1.1 var(--serif); }
+.music-artwork-card p { margin: 0; color: #667a72; font-size: 12px; }
+.music-artwork-card iframe { display: block; width: 100%; border: 0; }
+
+.teaching-gallery figure { background: #fff; padding: 8px; box-shadow: 0 10px 32px rgba(28,57,52,.1); }
+.teaching-gallery img { width: 100%; height: auto; }
+
+.shows-intro { display: grid; grid-template-columns: minmax(0,1fr) minmax(260px,365px); gap: clamp(45px,8vw,110px); align-items: center; }
+.shows-intro > div { max-width: 750px; }
+.shows-poster { margin: 0; padding: 12px; background: white; box-shadow: var(--shadow); transform: rotate(1deg); }
+.shows-poster img { width: 100%; height: auto; }
+.show-year { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: 35px; padding: 35px 0; border-top: 1px solid rgba(36,61,58,.2); }
+.show-year:first-child { border-top: 0; padding-top: 0; }
+.show-year > h2 { margin: 0; color: var(--orange); font: 48px/1 var(--serif); }
+.show-year__events { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.show-entry { padding: 24px 26px; background: white; border-left: 3px solid #55908b; box-shadow: 0 8px 25px rgba(28,57,52,.05); }
+.show-entry h3 { margin: 0 0 12px; color: var(--ink-deep); font: 24px/1.25 var(--serif); }
+.show-entry p { margin: 0; color: #556b64; font-size: 14px; line-height: 1.6; }
+.shows-cast { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(40px,7vw,95px); align-items: center; }
+.shows-cast figure { margin: 0; padding: 12px; background: white; box-shadow: var(--shadow); }
+.shows-cast img { width: 100%; height: auto; }
+.shows-cast .plain-button { margin-top: 20px; }
+
 .news-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 26px; margin-top: 45px; }
 .news-card { background: white; padding: 40px; box-shadow: 0 15px 50px rgba(29,55,51,.08); }
 .news-card--wide { grid-column: 1/-1; display: grid; grid-template-columns: 330px 1fr; padding: 0; overflow: hidden; }
@@ -121,6 +156,7 @@ body.inner-page { background: var(--paper); }
 .inner-page .footer-brand { color: white; }
 
 @media (max-width: 900px) {
+  .about-biography__intro,.shows-intro,.shows-cast { grid-template-columns: 1fr; }.about-biography__photo,.shows-poster { width: min(600px,100%); }.music-artwork-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.show-year { grid-template-columns: 1fr; gap: 22px; }
   .page-hero { min-height: 460px; padding-top: 135px; }.page-hero h1 { font-size: clamp(58px,17vw,92px); }
   .photo-hero { grid-template-columns: 1fr; }.photo-hero__visual { width: min(410px,100%); }
   .page-shell { padding: 78px 24px; }.split,.album-feature,.contact-grid { grid-template-columns: 1fr; }.split--reverse > :first-child { order: initial; }
@@ -130,6 +166,7 @@ body.inner-page { background: var(--paper); }
   .timeline-item { grid-template-columns: 1fr; gap: 6px; }.gallery { columns: 2 220px; }
 }
 @media (max-width: 520px) {
+  .music-artwork-grid,.show-year__events { grid-template-columns: 1fr; }.show-entry { padding: 20px; }
   .gallery-lightbox__inner { padding: 12px; }.gallery-lightbox__stage { grid-template-columns: 36px minmax(0,1fr) 36px; gap: 4px; }.gallery-lightbox__arrow { width: 36px; height: 36px; font-size: 28px; }.gallery-lightbox__stage img { max-height: calc(100dvh - 145px); }.gallery-lightbox__details { padding: 14px 40px 0; font-size: 12px; }
   .inner-page .artist-brand__name { font-size: 19px; }.inner-page .artist-brand__role { font-size: 6px; }
   .page-hero h1 { font-size: 13vw; line-height: .94; }.page-hero__lead { font-size: 17px; }.page-hero::after { font-size: 160px; }.gallery { columns: 1; }
