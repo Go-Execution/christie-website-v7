@@ -38,3 +38,39 @@ dialog?.addEventListener('click', (event) => {
 });
 
 document.querySelector('[data-year]').textContent = new Date().getFullYear();
+
+const heroVideo = document.querySelector('[data-hero-video]');
+const videoPlayButton = document.querySelector('[data-video-play]');
+const videoMuteButton = document.querySelector('[data-video-mute]');
+
+if (heroVideo && videoPlayButton && videoMuteButton) {
+  const updateVideoControls = () => {
+    videoPlayButton.textContent = heroVideo.paused ? 'Play' : 'Pause';
+    videoPlayButton.setAttribute('aria-label', heroVideo.paused ? 'Play video' : 'Pause video');
+    videoMuteButton.textContent = heroVideo.muted ? 'Sound on' : 'Sound off';
+    videoMuteButton.setAttribute('aria-label', heroVideo.muted ? 'Turn sound on' : 'Turn sound off');
+    videoMuteButton.setAttribute('aria-pressed', String(!heroVideo.muted));
+  };
+
+  heroVideo.addEventListener('play', updateVideoControls);
+  heroVideo.addEventListener('pause', updateVideoControls);
+  videoPlayButton.addEventListener('click', async () => {
+    if (heroVideo.paused) {
+      try { await heroVideo.play(); } catch { /* Keep the poster visible if playback is unavailable. */ }
+    } else {
+      heroVideo.pause();
+    }
+    updateVideoControls();
+  });
+  videoMuteButton.addEventListener('click', () => {
+    heroVideo.muted = !heroVideo.muted;
+    updateVideoControls();
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroVideo.pause();
+  } else {
+    heroVideo.play().catch(updateVideoControls);
+  }
+  updateVideoControls();
+}
